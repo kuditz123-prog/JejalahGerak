@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf4e8">
+  <meta name="description" content="Ikuti Mara, Raka, dan Sinta bersama Gatra menjelajahi gerak dan makna tari Nusantara.">
+  <title>Jelajah Gerak — Rahasia di Balik Tarian Nusantara</title>
+  <script src="episode-progress.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #45352b;
+      --ink-soft: #fffaf0;
+      --paper: #fffdf8;
+      --muted: #78685a;
+      --pink: #d87950;
+      --yellow: #e7b94f;
+      --lilac: #71845a;
+      --line: rgba(69, 53, 43, .16);
+      --display: "Arial Black", "Trebuchet MS", sans-serif;
+      --body: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    body {
+      margin: 0;
+      background: #faf4e8;
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 244, 232, .92);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font: 900 15px/1.1 var(--display);
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px 12px 12px 4px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 17px;
+      transform: rotate(-5deg);
+    }
+    .brand span:last-child { color: var(--ink); }
+    .brand em { color: var(--pink); font-style: normal; }
+    .brand small { display: block; margin-top: 5px; color: var(--muted); font: 700 8px/1 var(--body); letter-spacing: .12em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--pink); }
+    .nav-links a:focus-visible, .button:focus-visible { outline: 3px solid rgba(216,121,80,.45); outline-offset: 3px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 215, 111, .2); }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 82px 0 88px;
+      background-color: #faf4e8;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+    }
+    .hero::before {
+      z-index: -2;
+      inset: -8px;
+      background: url("./assets/home-background.png") center 43% / cover no-repeat;
+      filter: blur(2px);
+      opacity: .8;
+    }
+    .hero::after {
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(250,244,232,.78) 0%, rgba(250,244,232,.82) 62%, #faf4e8 100%);
+    }
+    .hero-grid {
+      position: relative;
+      max-width: 790px;
+      margin-inline: auto;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: #966a1b;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero .eyebrow { justify-content: center; }
+    .eyebrow::before { width: 23px; height: 2px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 610px;
+      margin-bottom: 20px;
+      margin-inline: auto;
+      font: 900 clamp(48px, 7vw, 82px)/.98 var(--display);
+      letter-spacing: -.075em;
+    }
+    h1 .accent { color: var(--pink); }
+    .hero-copy {
+      max-width: 680px;
+      margin-inline: auto;
+      margin-bottom: 29px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+    .hero-secondary { color: var(--muted); font-size: 13px; font-weight: 800; transition: color .2s ease; }
+    .hero-secondary:hover, .hero-secondary:focus-visible { color: var(--pink); }
+    .hero-cover-stage {
+      width: min(145px, 38vw);
+      aspect-ratio: 9 / 16;
+      margin: 25px auto 0;
+      perspective: 900px;
+    }
+    .hero-cover-card {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 12px 24px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .hero-cover-card:focus-visible { outline: 3px solid rgba(216,121,80,.55); outline-offset: 5px; }
+    .cover-card-inner {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      transform: rotate(2deg);
+      transform-style: preserve-3d;
+      transition: transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+    .hero-cover-card[aria-pressed="true"] .cover-card-inner { transform: rotateY(180deg) rotate(-2deg); }
+    .cover-card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 5px solid var(--paper);
+      border-radius: 12px 24px;
+      box-shadow: 0 12px 34px rgba(55,39,25,.2);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .cover-card-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cover-card-back {
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px;
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #e8edda, #f1e4cb);
+      color: var(--ink);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .cover-card-back strong { font: 900 17px/1.1 var(--display); }
+    .cover-card-back span { font-size: 11px; }
+    .cover-card-back .cover-card-hint { color: var(--muted); font-size: 9px; font-weight: 700; }
+
+    .section { padding: 88px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-head .eyebrow { margin-bottom: 11px; }
+    h2 { margin-bottom: 0; font: 900 clamp(31px, 4vw, 45px)/1.05 var(--display); letter-spacing: -.06em; }
+    .section-intro { max-width: 350px; margin: 0 0 3px; color: var(--muted); font-size: 13px; }
+    .episode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .episode-card {
+      position: relative;
+      min-height: 235px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 8px 18px 8px 18px;
+      background: #fffaf0;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .episode-card:hover, .episode-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,130,150,.55); }
+    .episode-card:focus-visible { outline: 3px solid rgba(216,121,80,.45); outline-offset: 3px; }
+    .episode-card.is-locked, .episode-card.is-locked:hover { cursor: not-allowed; filter: grayscale(.55); opacity: .68; transform: none; }
+    .episode-card.is-locked:hover { border-color: var(--line); }
+    .episode-card::after {
+      position: absolute;
+      right: -30px;
+      bottom: -72px;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(195,166,255,.25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(195,166,255,.04), 0 0 0 44px rgba(195,166,255,.03);
+      content: "";
+    }
+    .episode-card:nth-child(2)::after { border-color: rgba(255,215,111,.3); box-shadow: 0 0 0 22px rgba(255,215,111,.04), 0 0 0 44px rgba(255,215,111,.03); }
+    .episode-card:nth-child(3)::after { border-color: rgba(255,130,150,.3); box-shadow: 0 0 0 22px rgba(255,130,150,.04), 0 0 0 44px rgba(255,130,150,.03); }
+    .episode-top, .episode-bottom { position: relative; z-index: 1; }
+    .episode-number { margin: 0 0 24px; color: var(--pink); font-size: 10px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .episode-card:nth-child(2) .episode-number { color: #966a1b; }
+    .episode-card:nth-child(3) .episode-number { color: var(--lilac); }
+    .episode-title { margin: 0; font: 900 21px/1.1 var(--display); letter-spacing: -.04em; }
+    .episode-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .status::before { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); content: ""; }
+    .lock { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); font-size: 14px; }
+    .episode-lock-status { margin: 14px 0 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    .mission { padding: 0 0 88px; }
+    .mission-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 30px 34px;
+      border: 1px solid rgba(113,132,90,.28);
+      border-radius: 9px 22px 9px 22px;
+      background: #e8edda;
+    }
+    .mission-card .eyebrow { margin-bottom: 10px; color: var(--lilac); }
+    .mission-card h2 { font-size: clamp(26px, 3.5vw, 36px); }
+    .mission-card p:last-child { max-width: 550px; margin: 11px 0 0; color: var(--muted); font-size: 13px; }
+    .mission-action { display: grid; justify-items: end; gap: 8px; }
+    .progress-track { width: 174px; height: 6px; overflow: hidden; border-radius: 99px; background: rgba(69,53,43,.13); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--lilac); transition: width .25s ease; }
+    .progress-label { margin: 0; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .mission-dialog {
+      width: min(460px, calc(100% - 32px));
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 14px 28px 14px 28px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(55,39,25,.25);
+    }
+    .mission-dialog::backdrop { background: rgba(48,38,28,.55); backdrop-filter: blur(3px); }
+    .dialog-close { float: right; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+    .mission-dialog .eyebrow { margin: 4px 0 10px; color: var(--lilac); }
+    .mission-dialog h2 { margin: 0 30px 18px 0; font-size: 24px; }
+    .answer-list { display: grid; gap: 9px; }
+    .answer-button {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fffaf0;
+      color: var(--ink);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .answer-button:hover, .answer-button:focus-visible { border-color: var(--lilac); background: #f0f3e8; }
+    .answer-button:disabled { cursor: default; opacity: .7; }
+    .quiz-feedback { min-height: 24px; margin: 12px 0 0; color: var(--lilac); font-size: 12px; font-weight: 700; }
+
+    .footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-copy, .footer-credit { margin: 0; color: var(--muted); font-size: 11px; }
+    .footer-credit strong { color: var(--pink); }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { height: auto; flex-wrap: wrap; gap: 0; padding: 10px 0 0; }
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 9px;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+      }
+      .nav-links a { flex: 1; padding: 7px 3px; text-align: center; }
+      .hero { padding: 64px 0 62px; }
+      .hero::before { background-position: center 48%; filter: blur(1.5px); }
+      .hero-copy { font-size: 14px; }
+      .section { padding: 66px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 13px; }
+      .episode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .episode-card { min-height: 190px; }
+      .mission { padding-bottom: 66px; }
+      .mission-card { grid-template-columns: 1fr; padding: 26px; }
+      .mission-action { justify-items: start; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 20px; gap: 7px; }
+    }
+    @media (max-width: 520px) {
+      .episode-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Jelajah Gerak, beranda">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>JELAJAH <em>GERAK</em><small>KOMIK TARI NUSANTARA</small></span>
+      </a>
+      <div class="nav-links" aria-label="Tautan halaman">
+        <a href="#episode">Episode</a>
+        <a href="#misi">Misi Gatra</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid wrap">
+        <div>
+          <p class="eyebrow">Sebuah komik interaktif</p>
+          <h1>Jelajah <span class="accent">Gerak</span></h1>
+          <p class="hero-copy"><strong>Setiap gerak menyimpan rahasia.</strong> Sebuah buku tua terbuka. Mau tahu apa yang menunggu di halaman pertamanya?</p>
+          <div class="hero-actions">
+            <a class="button" href="episode-1.html">Buka halaman pertama <span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary" href="#episode">Pilih petualangan ↓</a>
+          </div>
+          <div class="hero-cover-stage">
+            <button class="hero-cover-card" id="cover-card" type="button" aria-label="Sampul Jelajah Gerak. Tekan untuk memutar kartu." aria-pressed="false">
+              <span class="cover-card-inner">
+                <span class="cover-card-face cover-card-front">
+                  <img src="assets/episodes/cover.png" alt="" width="1080" height="1920">
+                </span>
+                <span class="cover-card-face cover-card-back" aria-hidden="true">
+                  <span aria-hidden="true">✦</span>
+                  <strong>Empat bab.</strong>
+                  <span>Satu rahasia.</span>
+                  <span class="cover-card-hint">Tekan untuk mencari tahu</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="episode">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pilih halamanmu</p>
+          <h2>Mulai dari mana?</h2>
+        </div>
+        <p class="section-intro">Empat petualangan menunggu. Pilih yang paling membuatmu penasaran.</p>
+      </div>
+      <div class="episode-grid">
+        <a class="episode-card" data-episode-card="1" href="episode-1.html" aria-label="Baca Episode 1: Buku yang Terbuka">
+          <div class="episode-top">
+            <p class="episode-number">Episode 01 · Perpustakaan</p>
+            <h3 class="episode-title">Buku yang<br>Terbuka</h3>
+          </div>
+          <div class="episode-bottom"><span class="status">Buka bab</span><span class="lock" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="episode-card is-locked" data-episode-card="2" href="episode-2.html" aria-disabled="true" tabindex="-1" aria-label="Episode 2 terkunci. Selesaikan Episode 1 dan kuisnya untuk membuka.">
+          <div class="episode-top">
+            <p class="episode-number">Episode 02 · Penjelajahan</p>
+            <h3 class="episode-title">Jejak Gerak<br>Nusantara</h3>
+          </div>
+          <div class="episode-bottom"><span class="status">Terkunci</span><span class="lock" aria-hidden="true">🔒</span></div>
+        </a>
+        <a class="episode-card is-locked" data-episode-card="3" href="episode-3.html" aria-disabled="true" tabindex="-1" aria-label="Episode 3 terkunci. Selesaikan Episode 2 dan kuisnya untuk membuka.">
+          <div class="episode-top">
+            <p class="episode-number">Episode 03 · Membaca Gerak</p>
+            <h3 class="episode-title">Membaca<br>Rahasia Gerak</h3>
+          </div>
+          <div class="episode-bottom"><span class="status">Terkunci</span><span class="lock" aria-hidden="true">🔒</span></div>
+        </a>
+        <a class="episode-card is-locked" data-episode-card="4" href="episode-4.html" aria-disabled="true" tabindex="-1" aria-label="Episode 4 terkunci. Selesaikan Episode 3 dan kuisnya untuk membuka.">
+          <div class="episode-top">
+            <p class="episode-number">Episode 04 · Pementasan</p>
+            <h3 class="episode-title">Dari Gerak<br>Menjadi Karya</h3>
+          </div>
+          <div class="episode-bottom"><span class="status">Terkunci</span><span class="lock" aria-hidden="true">🔒</span></div>
+        </a>
+      </div>
+      <p class="episode-lock-status" id="episode-lock-status" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="mission wrap" id="misi">
+      <div class="mission-card">
+        <div>
+          <p class="eyebrow">Pesan dari Gatra</p>
+          <h2>Siap jadi penjelajah tari?</h2>
+          <p>Gatra menyimpan satu teka-teki kecil. Berani mencoba?</p>
+        </div>
+        <div class="mission-action">
+          <button class="button" id="open-mission" type="button">Uji rasa ingin tahu <span aria-hidden="true">↗</span></button>
+          <div class="progress-track" role="progressbar" aria-label="Progres misi Gatra" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-label" id="progress-label">Misi belum selesai</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <p class="footer-copy">© <span id="year"></span> Jelajah Gerak · Komik edukatif Tari Nusantara</p>
+      <p class="footer-credit">Satu gerak, <strong>banyak cerita.</strong></p>
+    </div>
+  </footer>
+  <dialog class="mission-dialog" id="mission-dialog" aria-labelledby="mission-title">
+    <button class="dialog-close" id="close-mission" type="button" aria-label="Tutup misi">×</button>
+    <p class="eyebrow">Misi observasi #01</p>
+    <h2 id="mission-title">Apa yang sebaiknya kita amati untuk mengenal sebuah tarian?</h2>
+    <div class="answer-list">
+      <button class="answer-button" type="button" data-correct="true">Gerak dan makna yang dibawanya</button>
+      <button class="answer-button" type="button" data-correct="false">Hanya warna sampul bukunya</button>
+      <button class="answer-button" type="button" data-correct="false">Jumlah halaman cerita</button>
+    </div>
+    <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+  </dialog>
+  <script>
+    const episodeLockStatus = document.querySelector("#episode-lock-status");
+    const missionDialog = document.querySelector("#mission-dialog");
+    const missionFeedback = document.querySelector("#quiz-feedback");
+    const missionProgress = document.querySelector(".progress-track");
+    const missionProgressFill = document.querySelector("#progress-fill");
+    const missionProgressLabel = document.querySelector("#progress-label");
+    const coverCard = document.querySelector("#cover-card");
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    function updateEpisodeCards() {
+      document.querySelectorAll("[data-episode-card]").forEach((card) => {
+        const episodeNumber = Number(card.dataset.episodeCard);
+        const locked = !window.EpisodeProgress.isEpisodeUnlocked(episodeNumber);
+        const title = card.querySelector(".episode-title").innerText.replace(/\s+/g, " ").trim();
+        card.classList.toggle("is-locked", locked);
+        card.setAttribute("aria-disabled", String(locked));
+        card.tabIndex = locked ? -1 : 0;
+        card.setAttribute(
+          "aria-label",
+          locked
+            ? `Episode ${episodeNumber}: ${title}. Terkunci. Selesaikan Episode ${episodeNumber - 1} dan kuisnya untuk membuka.`
+            : `Baca Episode ${episodeNumber}: ${title}`
+        );
+        card.querySelector(".status").textContent = locked ? "Terkunci" : "Buka bab";
+        card.querySelector(".lock").textContent = locked ? "🔒" : "↗";
+      });
+      episodeLockStatus.hidden = true;
+      episodeLockStatus.textContent = "";
+    }
+
+    document.querySelectorAll("[data-episode-card]").forEach((card) => {
+      card.addEventListener("click", (event) => {
+        const episodeNumber = Number(card.dataset.episodeCard);
+        if (window.EpisodeProgress.isEpisodeUnlocked(episodeNumber)) return;
+        event.preventDefault();
+        episodeLockStatus.textContent = `Selesaikan halaman terakhir dan kuis Episode ${episodeNumber - 1} untuk membuka episode ini.`;
+        episodeLockStatus.hidden = false;
+      });
+    });
+    updateEpisodeCards();
+    window.addEventListener("pageshow", updateEpisodeCards);
+    window.addEventListener("storage", updateEpisodeCards);
+    window.addEventListener("episode-progress-change", updateEpisodeCards);
+
+    coverCard.addEventListener("click", () => {
+      const isFlipped = coverCard.getAttribute("aria-pressed") !== "true";
+      coverCard.setAttribute("aria-pressed", String(isFlipped));
+      coverCard.setAttribute(
+        "aria-label",
+        isFlipped
+          ? "Sisi belakang kartu sampul. Tekan untuk membalikkan."
+          : "Sampul Jelajah Gerak. Tekan untuk memutar kartu."
+      );
+    });
+
+    document.querySelector("#open-mission").addEventListener("click", () => missionDialog.showModal());
+    document.querySelector("#close-mission").addEventListener("click", () => missionDialog.close());
+    missionDialog.addEventListener("click", (event) => {
+      if (event.target === missionDialog) missionDialog.close();
+    });
+
+    document.querySelectorAll(".answer-button").forEach((answerButton) => {
+      answerButton.addEventListener("click", () => {
+        const isCorrect = answerButton.dataset.correct === "true";
+        if (!isCorrect) {
+          missionFeedback.textContent = "Belum tepat. Coba pikirkan apa yang membuat tiap tarian punya ciri khas.";
+          return;
+        }
+
+        missionFeedback.textContent = "Betul! Gerak dan maknanya membantu kita mengenal cerita sebuah tarian.";
+        document.querySelectorAll(".answer-button").forEach((button) => { button.disabled = true; });
+        missionProgress.setAttribute("aria-valuenow", "1");
+        missionProgressFill.style.width = "100%";
+        missionProgressLabel.textContent = "Misi selesai · 1 dari 1";
+      });
+    });
+  </script>
+</body>
+</html>

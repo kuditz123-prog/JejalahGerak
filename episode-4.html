@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf4e8">
+  <meta name="description" content="Baca Episode 4 Jelajah Gerak: Dari Gerak Menjadi Karya.">
+  <title>Episode 4 — Jelajah Gerak</title>
+  <script src="episode-progress.js"></script>
+  <link rel="stylesheet" href="assets/episode-reader.css">
+</head>
+<body data-episode="4">
+  <a class="skip-link" href="#konten">Lewati ke cerita</a>
+  <header class="reader-header">
+    <nav class="reader-bar" aria-label="Navigasi episode">
+      <a class="back-link" href="index.html#episode">← Semua episode</a>
+      <a class="reader-brand" href="index.html#home">JELAJAH GERAK<span id="reader-title"></span></a>
+      <div class="sound-controls">
+        <button class="audio-button" id="sound-toggle" type="button" aria-label="Nyalakan backsound" aria-pressed="false">
+          <span aria-hidden="true">♫</span><span id="sound-label">Backsound mati</span>
+        </button>
+        <button class="audio-button narration-button" id="narration-toggle" type="button" aria-label="Putar audio Sinta" aria-pressed="false">
+          <span aria-hidden="true" id="narration-icon">▶</span><span class="narration-label" id="narration-label">Audio Sinta</span>
+        </button>
+        <details class="sound-menu">
+          <summary aria-label="Pengaturan backsound">⚙</summary>
+          <div class="sound-menu-panel">
+            <label for="sound-select">Suasana cerita</label>
+            <select id="sound-select">
+              <option value="auto">Ikuti bagian cerita</option>
+              <option value="traditional">Lagu daerah — gamelan</option>
+              <option value="modern">Dance modern</option>
+              <option value="children">Lagu anak Bali</option>
+              <option value="applause">Tepuk tangan dan sorak</option>
+            </select>
+            <label for="narration-select">Audio narasi Sinta</label>
+            <select id="narration-select"></select>
+            <label for="sound-volume">Volume <span id="sound-volume-label">20%</span></label>
+            <input id="sound-volume" type="range" min="0" max="1" step="0.05" value="0.2">
+            <a href="assets/audio/CREDITS.txt" target="_blank" rel="noopener">Sumber dan lisensi audio</a>
+          </div>
+        </details>
+        <audio id="background-audio" preload="none"></audio>
+        <audio id="effect-audio" src="assets/audio/applause-cheer.ogg" preload="none"></audio>
+        <audio id="narration-audio" preload="none"></audio>
+      </div>
+      <span class="sr-only" id="sound-status" role="status" aria-live="polite"></span>
+    </nav>
+  </header>
+  <main id="konten">
+    <h1 class="sr-only" id="episode-heading"></h1>
+  </main>
+  <dialog id="info-dialog" aria-labelledby="info-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup catatan">×</button>
+    <p class="dialog-eyebrow">Catatan dari Gatra</p>
+    <h2 id="info-title">Petunjuk episode</h2>
+    <p id="info-copy"></p>
+    <button class="action-button primary" type="button" data-close-dialog>Tutup catatan</button>
+  </dialog>
+  <dialog id="quiz-dialog" aria-labelledby="quiz-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup kuis">×</button>
+    <p class="dialog-eyebrow">Pertanyaan Gatra</p>
+    <h2 id="quiz-title"></h2>
+    <div class="answer-list" id="answer-list"></div>
+    <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="episode-reader.js"></script>
+</body>
+</html>
