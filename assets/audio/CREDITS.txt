@@ -1,0 +1,1 @@
+Folder ini disiapkan untuk audio. Berkas audio yang dirujuk halaman belum tersedia di repositori. Tambahkan file audio dengan nama yang digunakan di kode (misalnya `gamelan-yogyakarta.ogg`, `dance-beat.mp3`, `applause-cheer.ogg`, dan audio narasi episode) agar kontrol audio berfungsi.

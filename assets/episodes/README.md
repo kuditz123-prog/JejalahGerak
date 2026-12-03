@@ -1,0 +1,1 @@
+Folder ini disiapkan untuk aset gambar episode. Saat ini berkas gambar (PNG) masih berada di root repositori, sedangkan HTML/JavaScript merujuk ke `assets/episodes/`. Pindahkan/copy PNG ke folder ini atau ubah referensi agar sesuai dengan lokasi PNG yang sebenarnya sebelum halaman diterbitkan.
